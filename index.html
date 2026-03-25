@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dr. C. S. Udaya | Portfolio</title>
+  <meta name="description" content="Portfolio of Dr. C. S. Udaya (MCA, PhD in Data Mining)" />
+  <style>
+    :root{
+      --bg:#120b22;
+      --card:#1b0f35;
+      --text:#f2e9ff;
+      --muted:#cdbbe8;
+      --accent:#b794f4;
+      --accent2:#a78bfa;
+      --line:rgba(242,233,255,.11);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --good:#39d98a;
+      --warn:#ffcc66;
+    }
+    html{scroll-behavior:smooth}
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(167,139,250,.25), transparent 60%),
+                  radial-gradient(1000px 700px at 90% 20%, rgba(183,148,244,.22), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:24px}
+
+    /* Background particles canvas */
+    #bgParticles{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:-1;
+      opacity:.75;
+      pointer-events:none;
+    }
+
+    .reveal{
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(183,148,244,.22), rgba(167,139,250,.18));
+      color:var(--text);
+      font-weight:700;
+      letter-spacing:.2px;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(183,148,244,.45)}
+    .btn:active{transform: translateY(0)}
+    .btnGhost{
+      background: rgba(29,15,54,.35);
+      border-color: var(--line);
+      color: var(--muted);
+      font-weight:700;
+    }
+
+    .iconBtn{
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      cursor:pointer;
+      transition: .15s ease;
+      font-weight:700;
+      margin-left:10px;
+    }
+    .iconBtn:hover{border-color: rgba(183,148,244,.45); color: var(--text)}
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:20px;
+      padding:18px;
+      background: rgba(29,15,54,.65);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand{
+      display:flex; gap:16px; align-items:flex-start;
+    }
+    .avatar{
+      width:74px; height:74px; border-radius:18px;
+      background: linear-gradient(135deg, rgba(183,148,244,.9), rgba(167,139,250,.9));
+      border:1px solid rgba(255,255,255,.16);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; letter-spacing:.5px;
+    }
+    .title h1{
+      margin:0 0 6px 0;
+      font-size: clamp(22px, 3.2vw, 34px);
+    }
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-weight:500;
+    }
+    .meta{
+      text-align:right;
+      min-width: 220px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .meta strong{color:var(--text)}
+    .contactRow{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      margin-top:6px;
+      flex-wrap:wrap;
+    }
+    .contactRow:first-child{margin-top:0}
+    .meta a{
+      border-bottom: 1px dashed rgba(255,255,255,.22);
+      padding-bottom:1px;
+    }
+
+    .nav{
+      margin-top:14px;
+      display:flex; flex-wrap:wrap; gap:10px;
+    }
+    .nav a{
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(29,15,54,.35);
+      color:var(--muted);
+      transition: .15s ease;
+    }
+    .nav a:hover{border-color: rgba(183,148,244,.45); color:var(--text)}
+    .nav a.is-active{
+      border-color: rgba(183,148,244,.55);
+      color: var(--text);
+      background: rgba(183,148,244,.12);
+    }
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+    @media (min-width: 900px){
+      .grid{grid-template-columns: 1fr 1fr}
+      .span2{grid-column: span 2}
+    }
+    .card{
+      background: rgba(29,15,54,.65);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .card:hover{
+      border-color: rgba(255,255,255,.14);
+    }
+    .card h2{
+      margin:0 0 10px 0;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:22px;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(900px 200px at 10% 0%, rgba(167,139,250,.22), transparent 60%),
+        radial-gradient(700px 180px at 90% 10%, rgba(183,148,244,.20), transparent 55%);
+      pointer-events:none;
+    }
+    .hero > *{position:relative}
+    .hero h2{font-size:20px}
+    .typing{
+      color: var(--accent);
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .statRow{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .stat{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      min-width: 155px;
+    }
+    .stat strong{color: var(--text)}
+    .muted{color:var(--muted)}
+    ul.clean{margin:10px 0 0 18px; padding:0}
+    ul.clean li{margin:8px 0}
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .pillBtn{
+      cursor:pointer;
+      transition: .15s ease;
+    }
+    .pillBtn:hover{
+      border-color: rgba(183,148,244,.45);
+      color: var(--text);
+    }
+    .pillBtn.is-active{
+      border-color: rgba(183,148,244,.6);
+      background: rgba(183,148,244,.14);
+      color: var(--text);
+    }
+
+    .filterRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    /* Publications (cards + modal + search) */
+    .pubTools{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+      align-items:center;
+    }
+    .input, select{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      color: var(--text);
+      border-radius: 12px;
+      padding:10px 12px;
+      outline:none;
+      font-weight:700;
+    }
+    .input::placeholder{color: rgba(205,187,232,.75)}
+    .pubGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (min-width: 900px){
+      .pubGrid{grid-template-columns: 1fr 1fr}
+    }
+    .pubCard{
+      text-align:left;
+      padding:14px 14px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      cursor:pointer;
+      transition: .15s ease;
+    }
+    .pubCard:hover{
+      border-color: rgba(183,148,244,.5);
+      transform: translateY(-1px);
+    }
+    .pubTitle{
+      font-weight: 900;
+      letter-spacing: .1px;
+      margin: 0 0 6px 0;
+    }
+    .pubMeta{
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .modalOverlay{
+      position:fixed;
+      inset:0;
+      z-index: 100;
+      background: rgba(0,0,0,.55);
+      display:none;
+      padding: 22px;
+    }
+    .modalOverlay.is-open{display:flex; align-items:center; justify-content:center;}
+    .modalPanel{
+      width:min(820px, 100%);
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(29,15,54,.92);
+      box-shadow: 0 20px 70px rgba(0,0,0,.55);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+      max-height: 80vh;
+      overflow:auto;
+    }
+    .modalTop{
+      display:flex;
+      gap:12px;
+      justify-content:space-between;
+      align-items:flex-start;
+    }
+    .modalClose{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-weight: 900;
+      border-radius: 12px;
+      cursor:pointer;
+      padding: 8px 10px;
+    }
+    .modalClose:hover{
+      border-color: rgba(183,148,244,.5);
+      color: var(--text);
+    }
+
+    /* Hobbies picker */
+    .hobbyWrap{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (min-width: 900px){
+      .hobbyWrap{grid-template-columns: 1fr 1fr}
+    }
+    .hobbyBtns{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .hobbyDetail{
+      background: rgba(255,255,255,.02);
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 98px;
+    }
+
+    /* Spirituality tabs */
+    .spiritTabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .spiritTab{
+      cursor:pointer;
+      border-radius: 999px;
+    }
+    .checkRow{
+      margin-top: 12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .checkRow input{
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    /* Hide visually but keep accessible */
+    .srOnly{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+
+    .skillBars{
+      margin-top:12px;
+      display:grid;
+      gap:12px;
+    }
+    .barTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color: var(--muted);
+      font-weight:700;
+      font-size:13px;
+      margin-bottom:6px;
+    }
+    .barTrack{
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.06);
+      overflow:hidden;
+    }
+    .barFill{
+      height:100%;
+      width: var(--w, 60%);
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(183,148,244,.85), rgba(167,139,250,.85));
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform .7s ease;
+    }
+    .card.is-ready .barFill{transform: scaleX(1)}
+
+    details{
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding:10px 12px;
+      margin:10px 0 0 0;
+      background: rgba(255,255,255,.02);
+    }
+    details summary{
+      cursor:pointer;
+      font-weight:800;
+      color: var(--text);
+    }
+    details .muted{margin-top:8px}
+
+    .footer{
+      margin-top:14px;
+      color:var(--muted);
+      text-align:center;
+      font-size:13px;
+      padding:10px 0;
+    }
+    .section-link{scroll-margin-top: 16px}
+
+    /* Floating back-to-top */
+    #topBtn{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:50;
+      opacity:0;
+      pointer-events:none;
+      transform: translateY(8px);
+      transition: .2s ease;
+    }
+    #topBtn.is-visible{
+      opacity:1;
+      pointer-events:auto;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bgParticles" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar" aria-hidden="true">CSU</div>
+        <div class="title">
+          <h1>Dr. C. S. Udaya</h1>
+          <p>MCA | Ph.D. (Data Mining) | Lecturer | Researcher</p>
+          <div class="nav" aria-label="Page navigation">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#spirituality">Spirituality</a>
+            <a href="#publications">Publications</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="contactRow">
+          <strong>Contact:</strong>
+          <a href="mailto:cs.udaya8@gmail.com">cs.udaya8@gmail.com</a>
+          <button class="iconBtn" type="button" data-copy="cs.udaya8@gmail.com" aria-label="Copy email">Copy</button>
+        </div>
+        <div class="contactRow">
+          <a href="tel:9160310773">9160310773</a>
+          <button class="iconBtn" type="button" data-copy="9160310773" aria-label="Copy phone">Copy</button>
+        </div>
+        <div class="contactRow" style="justify-content:flex-end;">
+          <div>Chittoor, Andhra Pradesh, India</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="hero card reveal span2 section-link" id="home">
+        <h2>Welcome</h2>
+        <p class="muted" style="margin:8px 0 0 0;">
+          I’m <strong>Dr. C. S. Udaya</strong>, focused on <span id="typingTarget" class="typing"></span>.
+        </p>
+        <div class="statRow" aria-label="Quick stats">
+          <div class="stat"><strong>~15 years</strong><br/>Teaching experience</div>
+          <div class="stat"><strong>MCA</strong><br/>Academic background</div>
+          <div class="stat"><strong>Ph.D (Data Mining)</strong><br/>Research focus</div>
+          <div class="stat"><strong>6 papers</strong><br/>Published work</div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+          <a class="btn" href="mailto:cs.udaya8@gmail.com">Email Me</a>
+          <a class="btn btnGhost" href="#publications">View Publications</a>
+        </div>
+      </section>
+
+      <section id="about" class="card section-link span2 reveal">
+        <h2>About Me</h2>
+        <p class="muted">
+          I am <strong>Dr. C. S. Udaya</strong>, an academic and researcher with <strong>nearly 15 years</strong> of
+          experience as a lecturer in degree colleges. I completed my <strong>MCA</strong> and successfully completed my
+          <strong>Ph.D. in Data Mining</strong>.
+        </p>
+        <p class="muted" style="margin-top:10px;">
+          I have published <strong>6 papers</strong> and focus on teaching, research-oriented learning, and mentoring
+          students to build strong fundamentals and clarity in problem solving.
+        </p>
+      </section>
+
+      <section id="skills" class="card section-link reveal">
+        <h2>Skills</h2>
+        <div class="filterRow" role="tablist" aria-label="Skill filters">
+          <button class="pill pillBtn is-active" type="button" data-skill-filter="all" aria-pressed="true">All</button>
+          <button class="pill pillBtn" type="button" data-skill-filter="data" aria-pressed="false">Data Mining</button>
+          <button class="pill pillBtn" type="button" data-skill-filter="research" aria-pressed="false">Research</button>
+          <button class="pill pillBtn" type="button" data-skill-filter="teaching" aria-pressed="false">Teaching</button>
+        </div>
+        <div class="pillRow" aria-label="Skills list">
+          <button class="pill pillBtn" type="button" data-skill="data">Data Mining &amp; Data Analysis</button>
+          <button class="pill pillBtn" type="button" data-skill="research">Research &amp; Academic Writing</button>
+          <button class="pill pillBtn" type="button" data-skill="teaching">Teaching &amp; Mentoring</button>
+          <button class="pill pillBtn" type="button" data-skill="teaching">Curriculum Support</button>
+          <button class="pill pillBtn" type="button" data-skill="teaching">Problem Solving</button>
+          <button class="pill pillBtn" type="button" data-skill="teaching">Presentation &amp; Explanation</button>
+          <button class="pill pillBtn" type="button" data-skill="teaching">Student Guidance</button>
+        </div>
+        <div class="skillBars" aria-label="Skill strength (approx)">
+          <div class="bar">
+            <div class="barTop"><span>Teaching & Mentoring</span><span>95%</span></div>
+            <div class="barTrack"><div class="barFill" style="--w:95%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="barTop"><span>Data Mining</span><span>90%</span></div>
+            <div class="barTrack"><div class="barFill" style="--w:90%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="barTop"><span>Research Writing</span><span>80%</span></div>
+            <div class="barTrack"><div class="barFill" style="--w:80%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="barTop"><span>Student Guidance</span><span>88%</span></div>
+            <div class="barTrack"><div class="barFill" style="--w:88%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="publications" class="card section-link reveal">
+        <h2>Publications</h2>
+        <p class="muted" style="margin:0 0 8px 0;">
+          Replace the placeholder titles and details below with your real paper information (journal/conference and year).
+        </p>
+        <div class="pubTools" aria-label="Publication tools">
+          <label class="srOnly" for="pubSearch">Search publications</label>
+          <input id="pubSearch" class="input" type="search" placeholder="Search by title/keywords..." autocomplete="off" />
+        </div>
+
+        <div id="pubGrid" class="pubGrid" aria-label="Publication cards">
+          <button class="pubCard" type="button"
+            data-title="Rare Medicinal Plant Leave Image Classification using ResNet-50 based on Transfer Learning"
+            data-meta="Journal of Systems Engineering and Electronics — 2024"
+            data-body="Article. Authors: M. Usha Rani, C.S.Udaya. Volume 34, Pages 346-356. DOI: 1671-1793."
+            data-search="rare medicinal plant leave image classification resnet-50 based on transfer learning journal of systems engineering and electronics 2024 article"
+          >
+            <div class="pubTitle">Rare Medicinal Plant Leave Image Classification using ResNet-50 based on Transfer Learning</div>
+            <div class="pubMeta">Journal of Systems Engineering and Electronics — 2024</div>
+          </button>
+          <button class="pubCard" type="button"
+            data-title="Classification of Medicinal Plants using CNN with Residual Network"
+            data-meta="International Journal of Computer Science Trends and Technology — 2021"
+            data-body="Article. Authors: Udaya C.S and M. Usha Rani. Volume 9. DOI: 2347-8578."
+            data-search="classification of medicinal plants using cnn with residual network international journal of computer science trends and technology 2021 article"
+          >
+            <div class="pubTitle">Classification of Medicinal Plants using CNN with Residual Network</div>
+            <div class="pubMeta">International Journal of Computer Science Trends and Technology — 2021</div>
+          </button>
+          <button class="pubCard" type="button"
+            data-title="Recognition of Indian Tropical Medicinal Plants using Hybridization of Non-Linear SMO Feature Selection with Deep Learning  (R_Impidl)"
+            data-meta="Advances in Artificial Intelligence — 2021"
+            data-body="Conference paper. Authors: Udaya C.S and M. Usha Rani. Pages 14245-14255. DOI: 0011-9342."
+            data-search="recognition of indian tropical medicinal plants hybridization of non-linear smo feature selection with deep learning r_impidl advances in artificial intelligence 2021 conference paper"
+          >
+            <div class="pubTitle">Recognition of Indian Tropical Medicinal Plants using Hybridization of Non-Linear SMO Feature Selection with Deep Learning  (R_Impidl)</div>
+            <div class="pubMeta">Advances in Artificial Intelligence — 2021</div>
+          </button>
+          <button class="pubCard" type="button"
+            data-title="Pattern Recognition and Classification of Herbal Plants using Leaf Images"
+            data-meta="Test Engineering and Management — 2020"
+            data-body="Article. Authors: Udaya C.S and M. Usha Rani. Volume 83, Pages 5770-5775."
+            data-search="pattern recognition and classification of herbal plants using leaf images test engineering and management 2020 article"
+          >
+            <div class="pubTitle">Pattern Recognition and Classification of Herbal Plants using Leaf Images</div>
+            <div class="pubMeta">Test Engineering and Management — 2020</div>
+          </button>
+          <button class="pubCard" type="button"
+            data-title="Neuroelectrical Effect of Meditation Evaluated by Using EEG"
+            data-meta="SSRN — 2018"
+            data-body="Other. SSRN. DOI: 10.2139/ssrn.3166149."
+            data-search="neuroelectrical effect of meditation evaluated by using eeg ssrn 2018 other"
+          >
+            <div class="pubTitle">Neuroelectrical Effect of Meditation Evaluated by Using EEG</div>
+            <div class="pubMeta">SSRN — 2018</div>
+          </button>
+          <button class="pubCard" type="button"
+            data-title="Medicinal Plant Identification using Machine Learning Techniques: Automatic Recognition of Medicinal Plants"
+            data-meta="Hankbook of Research on Advances in Data Analytics and Complex Communication Networks — Pages 120-130"
+            data-body="Book chapter. Authors: Udaya C.S and M. Usha Rani. Pages 120-130. DOI: 1935-2700."
+            data-search="medicinal plant identification using machine learning techniques automatic recognition of medicinal plants hankbook of research on advances in data analytics and complex communication networks pages 120-130 book chapter"
+          >
+            <div class="pubTitle">Medicinal Plant Identification using Machine Learning Techniques: Automatic Recognition of Medicinal Plants</div>
+            <div class="pubMeta">Hankbook of Research on Advances in Data Analytics and Complex Communication Networks — Pages 120-130</div>
+          </button>
+        </div>
+      </section>
+
+      <section id="experience" class="card section-link reveal">
+        <h2>Experience</h2>
+        <div class="skillBars" style="gap:14px; margin-top:0;">
+          <div class="card" style="box-shadow:none; background: rgba(255,255,255,.02); border-radius: 14px; padding:14px;">
+            <div style="font-weight:900; margin-bottom:6px;">Lecturer (Degree College)</div>
+            <div class="muted">~15 years of teaching experience</div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>Delivering coursework with clarity and structure</li>
+              <li>Mentoring students for assignments and examinations</li>
+              <li>Supporting practical understanding and problem-solving</li>
+            </ul>
+          </div>
+          <div class="card" style="box-shadow:none; background: rgba(255,255,255,.02); border-radius: 14px; padding:14px;">
+            <div style="font-weight:900; margin-bottom:6px;">Research & Academic Contributions</div>
+            <div class="muted">6 papers published</div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>Research-oriented learning and academic writing</li>
+              <li>Continuous improvement in teaching methodology</li>
+              <li>Guidance for student learning outcomes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="hobbies" class="card section-link reveal">
+        <h2>Hobbies</h2>
+        <div class="hobbyWrap">
+          <div class="hobbyBtns" aria-label="Choose a hobby">
+            <button class="pill pillBtn is-active" type="button" data-hobby="reading" aria-pressed="true">Reading</button>
+            <button class="pill pillBtn" type="button" data-hobby="writing" aria-pressed="false">Writing</button>
+            <button class="pill pillBtn" type="button" data-hobby="research" aria-pressed="false">Research Ideas</button>
+            <button class="pill pillBtn" type="button" data-hobby="fitness" aria-pressed="false">Light Activity</button>
+            <button class="pill pillBtn" type="button" data-hobby="family" aria-pressed="false">Family Time</button>
+          </div>
+          <div id="hobbyDetail" class="hobbyDetail muted" role="status">Select a hobby to see details.</div>
+        </div>
+      </section>
+
+      <section id="spirituality" class="card section-link reveal">
+        <h2>Spirituality</h2>
+        <p class="muted" style="margin-top:0;">
+          Spirituality helps me stay calm, disciplined, and consistent—both in teaching and daily life.
+        </p>
+        <ul class="clean">
+          <li>Meditation / mindful reflection</li>
+          <li>Gratitude and positive thinking</li>
+          <li><strong>Spiritual reading and learning</strong></li>
+          <li>Patience, kindness, and self-improvement</li>
+          <li>Spiritual tablets / herbal supplements (as part of my routine, if applicable)</li>
+        </ul>
+        <div class="spiritTabs" role="tablist" aria-label="Daily routine time">
+          <button class="pill pillBtn is-active spiritTabBtn" type="button" data-spirit="morning" aria-pressed="true">Morning</button>
+          <button class="pill pillBtn spiritTabBtn" type="button" data-spirit="day" aria-pressed="false">Day</button>
+          <button class="pill pillBtn spiritTabBtn" type="button" data-spirit="evening" aria-pressed="false">Evening</button>
+          <button class="pill pillBtn spiritTabBtn" type="button" data-spirit="night" aria-pressed="false">Night</button>
+        </div>
+        <div class="checkRow">
+          <input type="checkbox" id="tabletToggle" checked />
+          <label for="tabletToggle">Include spiritual tablets / herbal supplements (as applicable)</label>
+        </div>
+        <p id="spiritRoutine" class="muted" style="margin-top:12px;">Loading routine...</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+          <a class="btn btnGhost" href="#home">Back to Top</a>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="footer">
+      © <span id="year"></span> Dr. C. S. Udaya. All rights reserved.
+    </div>
+  </div>
+
+  <button id="topBtn" class="btn btnGhost" type="button" aria-label="Back to top">Top</button>
+
+  <div id="pubModalOverlay" class="modalOverlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modalPanel" role="document">
+      <div class="modalTop">
+        <div>
+          <h3 id="pubModalTitle" style="margin:0 0 6px 0; font-size:18px;"></h3>
+          <div id="pubModalMeta" class="pubMeta"></div>
+        </div>
+        <button id="pubModalClose" class="modalClose" type="button" aria-label="Close modal">Close</button>
+      </div>
+      <p id="pubModalBody" class="muted" style="margin-top:12px;"></p>
+    </div>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Typing effect (lightweight)
+    (function () {
+      const target = document.getElementById("typingTarget");
+      if (!target) return;
+
+      const words = ["Data Mining", "Teaching", "Research", "Mentoring"];
+      let idx = 0;
+      let sub = 0;
+      let deleting = false;
+      let lastTime = 0;
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        target.textContent = words[0];
+        return;
+      }
+
+      function tick(t) {
+        if (t - lastTime < 60) { requestAnimationFrame(tick); return; }
+        lastTime = t;
+
+        const full = words[idx];
+        if (!deleting) {
+          sub++;
+          target.textContent = full.slice(0, sub);
+          if (sub >= full.length) {
+            deleting = true;
+          }
+        } else {
+          sub--;
+          target.textContent = full.slice(0, Math.max(0, sub));
+          if (sub <= 0) {
+            deleting = false;
+            idx = (idx + 1) % words.length;
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // Section active state + reveal on scroll
+    (function () {
+      const sections = Array.from(document.querySelectorAll(".section-link[id]"));
+      const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+
+      function setActive(id) {
+        navLinks.forEach(a => {
+          const href = a.getAttribute("href");
+          const targetId = href && href.slice(1);
+          a.classList.toggle("is-active", targetId === id);
+        });
+      }
+
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+      const cardsToReady = Array.from(document.querySelectorAll(".card"));
+
+      if ("IntersectionObserver" in window) {
+        const ioReveal = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              // Enable barFill animation once its card becomes visible
+              const card = e.target.closest(".card");
+              if (card) card.classList.add("is-ready");
+            }
+          }
+        }, { threshold: 0.12 });
+
+        revealEls.forEach(el => ioReveal.observe(el));
+
+        const ioSection = new IntersectionObserver((entries) => {
+          // Pick the most visible intersecting section
+          const visible = entries.filter(x => x.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible && visible.target && visible.target.id) setActive(visible.target.id);
+        }, { threshold: [0.2, 0.35, 0.5] });
+
+        sections.forEach(s => ioSection.observe(s));
+      } else {
+        // Fallback: show everything immediately
+        revealEls.forEach(el => el.classList.add("is-visible"));
+        cardsToReady.forEach(c => c.classList.add("is-ready"));
+      }
+    })();
+
+    // Copy email/phone
+    (function () {
+      const buttons = Array.from(document.querySelectorAll("[data-copy]"));
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy") || "";
+          const ok = await copyText(text);
+          const old = btn.textContent;
+          btn.textContent = ok ? "Copied" : "Copy";
+          setTimeout(() => (btn.textContent = old), 900);
+        });
+      });
+    })();
+
+    // Skills filter (interactive pills)
+    (function () {
+      const filterBtns = Array.from(document.querySelectorAll("[data-skill-filter]"));
+      const skillPills = Array.from(document.querySelectorAll("[data-skill]"));
+      if (!filterBtns.length || !skillPills.length) return;
+
+      function setFilter(filter) {
+        filterBtns.forEach(b => {
+          const active = b.getAttribute("data-skill-filter") === filter;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        skillPills.forEach(p => {
+          const show = filter === "all" || p.getAttribute("data-skill") === filter;
+          p.style.display = show ? "" : "none";
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => setFilter(btn.getAttribute("data-skill-filter")));
+      });
+
+      setFilter("all");
+    })();
+
+    // Publications search + modal popup
+    (function () {
+      const search = document.getElementById("pubSearch");
+      const cards = Array.from(document.querySelectorAll(".pubCard"));
+      const modal = document.getElementById("pubModalOverlay");
+      const closeBtn = document.getElementById("pubModalClose");
+      const titleEl = document.getElementById("pubModalTitle");
+      const metaEl = document.getElementById("pubModalMeta");
+      const bodyEl = document.getElementById("pubModalBody");
+
+      if (!cards.length || !modal || !titleEl || !metaEl || !bodyEl) return;
+
+      function openModalFromCard(card) {
+        titleEl.textContent = card.getAttribute("data-title") || "";
+        metaEl.textContent = card.getAttribute("data-meta") || "";
+        bodyEl.textContent = card.getAttribute("data-body") || "";
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      cards.forEach(card => {
+        card.addEventListener("click", () => openModalFromCard(card));
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+
+      if (search) {
+        const normalize = (s) => (s || "").toLowerCase().trim();
+        search.addEventListener("input", () => {
+          const q = normalize(search.value);
+          cards.forEach(card => {
+            const hay = normalize(card.getAttribute("data-search")) || normalize(card.textContent);
+            const show = !q || hay.includes(q);
+            card.style.display = show ? "" : "none";
+          });
+        });
+      }
+    })();
+
+    // Hobbies picker
+    (function () {
+      const buttons = Array.from(document.querySelectorAll("[data-hobby]"));
+      const detail = document.getElementById("hobbyDetail");
+      if (!buttons.length || !detail) return;
+
+      const hobbyData = {
+        reading: {
+          title: "Reading",
+          text: "Reading and continuous learning help me stay updated with new ideas in teaching and research."
+        },
+        writing: {
+          title: "Writing & Teaching Materials",
+          text: "I write notes and improve my teaching materials so students can learn with clarity and structure."
+        },
+        research: {
+          title: "Research Ideas",
+          text: "Exploring new ideas related to data mining and research keeps my academic work focused and practical."
+        },
+        fitness: {
+          title: "Light Activity",
+          text: "Light physical activity helps me maintain energy and balance during long teaching days."
+        },
+        family: {
+          title: "Family Time",
+          text: "Spending quality time with family keeps me grounded and motivated."
+        }
+      };
+
+      function setHobby(key) {
+        buttons.forEach(b => {
+          const active = b.getAttribute("data-hobby") === key;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        const data = hobbyData[key] || { title: "Hobby", text: "Select a hobby to see details." };
+        detail.textContent = `${data.title}: ${data.text}`;
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => setHobby(btn.getAttribute("data-hobby")));
+      });
+
+      setHobby("reading");
+    })();
+
+    // Spirituality tabs + tablets toggle
+    (function () {
+      const tabs = Array.from(document.querySelectorAll(".spiritTabBtn"));
+      const routine = document.getElementById("spiritRoutine");
+      const tabletToggle = document.getElementById("tabletToggle");
+      if (!tabs.length || !routine) return;
+
+      const routines = {
+        morning: [
+          "Reflection + gratitude",
+          "Spiritual reading and learning with a calm mind",
+          "Setting a peaceful intention for the day"
+        ],
+        day: [
+          "Teaching with patience and clarity",
+          "Mindful focus during daily tasks",
+          "Gratitude for small positive progress"
+        ],
+        evening: [
+          "Review the day and release stress",
+          "Spiritual reading and learning (if time allows)",
+          "Practice kindness and self-improvement"
+        ],
+        night: [
+          "Slow down and meditate / mindful reflection",
+          "Positive thinking and gratitude",
+          "A calm routine for better rest"
+        ]
+      };
+
+      function getActiveKey() {
+        const active = tabs.find(b => b.classList.contains("is-active")) || tabs[0];
+        return active ? active.getAttribute("data-spirit") : "morning";
+      }
+
+      function updateRoutine() {
+        const key = getActiveKey();
+        const list = routines[key] || routines.morning;
+        const includeTablets = tabletToggle ? tabletToggle.checked : true;
+
+        const parts = [...list];
+        if (includeTablets) {
+          parts.push("Routine support: spiritual tablets / herbal supplements (as applicable)");
+        }
+        routine.innerHTML = parts.join("<br/>");
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          updateRoutine();
+        });
+      });
+
+      if (tabletToggle) tabletToggle.addEventListener("change", updateRoutine);
+      updateRoutine();
+    })();
+
+    // Back to top button
+    (function () {
+      const topBtn = document.getElementById("topBtn");
+      if (!topBtn) return;
+
+      window.addEventListener("scroll", () => {
+        topBtn.classList.toggle("is-visible", window.scrollY > 500);
+      }, { passive: true });
+
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+
+    // Lightweight particles background
+    (function () {
+      const canvas = document.getElementById("bgParticles");
+      if (!canvas) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0, h = 0, dpr = 1;
+      let particles = [];
+      const count = 70;
+      const maxLinkDist = 120;
+      let rafId = 0;
+
+      function resize() {
+        dpr = Math.max(1, window.devicePixelRatio || 1);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 1 + Math.random() * 1.8
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Particles
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          if (p.y < -10) p.y = h + 10;
+          if (p.y > h + 10) p.y = -10;
+
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(183,148,244,.55)";
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const a = particles[i];
+            const b = particles[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxLinkDist) {
+              const alpha = (1 - dist / maxLinkDist) * 0.35;
+              ctx.strokeStyle = `rgba(167,139,250,${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        rafId = window.requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", () => resize(), { passive: true });
+      resize();
+      rafId = window.requestAnimationFrame(draw);
+
+      // Cleanup on unload
+      window.addEventListener("beforeunload", () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    })();
+  </script>
+</body>
+</html>
+
